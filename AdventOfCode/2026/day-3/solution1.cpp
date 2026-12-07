@@ -26,7 +26,7 @@ int main(int argc, char const *argv[])
             // check those coordinates
             // since you are only ever going right, you should not be double counting.
             // but i cannot parse it as individual characters as the line length matters
-            // + have to check for out of bounds, so need to read ita all in into a 2d array.
+            // + have to check for out of bounds, so need to read ita all in into a 2d array. hmm
         }
     }
 }
