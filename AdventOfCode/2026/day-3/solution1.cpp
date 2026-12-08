@@ -1,32 +1,52 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include <sstream>
 #include <vector>
-#include <algorithm>
-#include <functional>
-#include <map>
-#include <queue>
 
 using namespace std;
 
-int main(int argc, char const *argv[])
+int main()
 {
-    string line;
     ifstream myfile("input");
+    vector<string> grid;
+    string line;
 
-    char x;
-    while (myfile >> x)
+    while (getline(myfile, line))
     {
-        cout << x << endl;
-        if (x == '#')
+        if (!line.empty())
         {
-            // if i got it, then go say right contirnusly until you find another #
-            // then the distanc eyou took to get it, you know ehere to expect the other 2 corners are
-            // check those coordinates
-            // since you are only ever going right, you should not be double counting.
-            // but i cannot parse it as individual characters as the line length matters
-            // + have to check for out of bounds, so need to read ita all in into a 2d array. hmm
+            grid.push_back(line);
         }
     }
+
+    int rows = grid.size();
+    int cols = grid[0].size();
+    long long square_count = 0;
+
+    for (int r = 0; r < rows; ++r)
+    {
+        for (int c = 0; c < cols; ++c)
+        {
+            if (grid[r][c] == '#')
+            {
+                for (int d = 1; c + d < cols && r + d < rows; ++d)
+                {
+                    // Check if the other 3 corners also contain trees:
+                    // Top-right: grid[r][c + d]
+                    // Bottom-left: grid[r + d][c]
+                    // Bottom-right: grid[r + d][c + d]
+                    if (grid[r][c + d] == '#' &&
+                        grid[r + d][c] == '#' &&
+                        grid[r + d][c + d] == '#')
+                    {
+
+                        square_count++;
+                    }
+                }
+            }
+        }
+    }
+
+    cout << "squares found: " << square_count << endl;
+    return 0;
 }
