@@ -148,3 +148,7 @@ This map contains 196 squares:
 #######
 
 Analyze your map again. Allowing for rotated squares, how many squares does the map contain?
+
+```bash
+clang++ -Wall -std=c++26 main.cpp -o main.bin
+```
