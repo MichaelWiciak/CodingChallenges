@@ -25,7 +25,6 @@ int main(int argc, char const *argv[])
     }
 
     int rows = grid.size();
-    int cols = grid[0].size();
 
     for (int i = 0; i < rows; i++)
     {
