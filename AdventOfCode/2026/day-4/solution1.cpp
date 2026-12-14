@@ -10,24 +10,75 @@
 
 using namespace std;
 
-int main(int argc, char const *argv[])
+int min_instructions(const string &s)
 {
-    ifstream myfile("input");
-    vector<string> grid;
-    string line;
+    int n = static_cast<int>(s.size());
+    bool valid = true;
 
-    while (getline(myfile, line))
+    for (int k = 1; k <= n; ++k)
     {
-        if (!line.empty())
+        vector<char> slot(k, '?');
+        valid = true;
+
+        for (int i = 0; i < n; ++i)
         {
-            grid.push_back(line);
+            if (s[i] == '?')
+            {
+                continue;
+            }
+
+            int r = i % k;
+            if (slot[r] == '?')
+            {
+                slot[r] = s[i];
+            }
+            else if (slot[r] != s[i])
+            {
+                valid = false;
+                break;
+            }
+        }
+
+        if (valid)
+        {
+            return k;
         }
     }
 
-    int rows = grid.size();
+    return n;
+}
 
-    for (int i = 0; i < rows; i++)
+int main(int argc, char const *argv[])
+{
+    ifstream myfile("input");
+    vector<string> barcodes;
+    string line;
+
+    // if first instructions dont have ??, we know it must be part of the instruction, and you know it so until you get
+    // ? or the repetition again...
+    // but its messy.
+
+    while (getline(myfile, line))
     {
-        cout << grid[i] << endl;
+        if (!line.empty() && line.back() == '\r')
+        {
+            line.pop_back();
+        }
+        if (!line.empty())
+        {
+            barcodes.push_back(line);
+        }
     }
+
+    long long total_instructions = 0;
+
+    for (const string &barcode : barcodes)
+    {
+        int needed = min_instructions(barcode);
+        total_instructions += needed;
+        cout << barcode << " -> " << needed << '\n';
+    }
+
+    cout << "\nTotal instructions: " << total_instructions << '\n';
+    return 0;
 }
