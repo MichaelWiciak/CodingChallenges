@@ -120,11 +120,6 @@ int main(int argc, char const *argv[])
 {
     string line;
     ifstream myfile("input");
-    if (!myfile.is_open())
-    {
-        cerr << "Failed to open input file\n";
-        return 1;
-    }
 
     vector<ButtonFn> buttons;
     while (getline(myfile, line))
