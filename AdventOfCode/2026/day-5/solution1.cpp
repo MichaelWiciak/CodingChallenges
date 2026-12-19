@@ -165,6 +165,6 @@ int main(int argc, char const *argv[])
         total += val;
     }
 
-    cout << total << "\n";
+    cout << "Total moves" << total << "\n";
     return 0;
 }
